@@ -4,7 +4,7 @@ import logging
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 # Try to use structlog if available, otherwise fall back to standard logging
 try:
@@ -56,7 +56,7 @@ def setup_logging(
         log_format = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
         date_format = "%Y-%m-%d %H:%M:%S"
 
-        handlers = [logging.StreamHandler(sys.stdout)]
+        handlers: List[logging.Handler] = [logging.StreamHandler(sys.stdout)]
 
         if log_file:
             log_path = Path(log_file)
