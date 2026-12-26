@@ -18,7 +18,7 @@ Flag Types:
 import re
 from enum import Enum
 from dataclasses import dataclass, field
-from typing import List, Dict, Any, Optional, Tuple
+from typing import List, Dict, Any, Optional, Tuple, TypedDict
 import pandas as pd
 
 from .config import config
@@ -374,7 +374,15 @@ def process_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(flagged_rows)
 
 
-def get_flag_statistics(df: pd.DataFrame) -> Dict[str, Any]:
+class FlagStatistics(TypedDict):
+    total_rows: int
+    flag_counts: Dict[str, int]
+    needs_review: int
+    confidence_avg: float
+    confidence_low: int
+
+
+def get_flag_statistics(df: pd.DataFrame) -> FlagStatistics:
     """Get comprehensive statistics of flags.
 
     Args:
@@ -386,7 +394,7 @@ def get_flag_statistics(df: pd.DataFrame) -> Dict[str, Any]:
     col_d = config.columns.status
     col_e = config.columns.content
 
-    stats = {
+    stats: FlagStatistics = {
         "total_rows": len(df),
         "flag_counts": {f.name: 0 for f in FlagType},
         "needs_review": 0,

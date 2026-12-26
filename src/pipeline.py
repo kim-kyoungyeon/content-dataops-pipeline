@@ -179,7 +179,7 @@ class Pipeline:
         """
         start_time = datetime.now()
         self.stages = []
-        output_files = []
+        output_files: List[str] = []
 
         # Ensure output directory exists
         os.makedirs(self.cfg.output_dir, exist_ok=True)
@@ -199,7 +199,7 @@ class Pipeline:
         if not load_result.success:
             return self._finalize(start_time, False, output_files)
 
-        current_rows = len(self.df)
+        current_rows = load_result.output_rows
 
         # Stage 1.5: Filter by item range (optional)
         if self.cfg.item_range_start and self.cfg.item_range_end:
@@ -219,7 +219,7 @@ class Pipeline:
             filter_result = self._run_stage("filter", filter_stage, current_rows)
             if not filter_result.success:
                 return self._finalize(start_time, False, output_files)
-            current_rows = len(self.df)
+            current_rows = filter_result.output_rows
 
         # Stage 2: Standardize
         if self.cfg.run_standardize:
@@ -330,7 +330,7 @@ class Pipeline:
         total_duration = (end_time - start_time).total_seconds() * 1000
 
         # Compute final stats
-        final_stats = {}
+        final_stats: Dict[str, Any] = {}
         if self.df is not None:
             final_stats["total_rows"] = len(self.df)
         if self.flagged_df is not None:

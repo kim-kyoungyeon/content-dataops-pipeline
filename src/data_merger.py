@@ -1,7 +1,7 @@
 """Data merger for applying flagged results back to original."""
 
 import pandas as pd
-from typing import Tuple, Dict, Any, List
+from typing import Tuple, Dict, Any, List, Optional
 from .config import config
 from .flag_generator import sanitize
 
@@ -62,7 +62,7 @@ def merge_flagged_to_original(
 def find_overwritten_rows(
     original_df: pd.DataFrame,
     final_df: pd.DataFrame,
-    min_orig_len: int = None
+    min_orig_len: Optional[int] = None
 ) -> pd.DataFrame:
     """
     Find rows where original content was overwritten with shorter content.
@@ -138,7 +138,7 @@ def find_overwritten_rows(
 def compare_dataframes(
     df1: pd.DataFrame,
     df2: pd.DataFrame,
-    key_cols: List[str] = None
+    key_cols: Optional[List[str]] = None
 ) -> Dict[str, Any]:
     """
     Compare two dataframes and return differences.

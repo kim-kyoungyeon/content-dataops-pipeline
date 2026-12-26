@@ -6,7 +6,7 @@ for the same meaning.
 """
 
 import re
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, TypedDict
 from dataclasses import dataclass
 import pandas as pd
 
@@ -186,10 +186,16 @@ def _get_canonical_form(flag_type: FlagType, original: str) -> str:
     return canonical_map.get(flag_type, original)
 
 
+class StandardizeStatistics(TypedDict):
+    total: int
+    changed: int
+    flag_distribution: Dict[str, int]
+
+
 def standardize_dataframe(
     df: pd.DataFrame,
     inplace: bool = False
-) -> Tuple[pd.DataFrame, Dict[str, int]]:
+) -> Tuple[pd.DataFrame, StandardizeStatistics]:
     """Standardize D column labels in entire dataframe.
 
     Args:
@@ -203,7 +209,7 @@ def standardize_dataframe(
 
     result_df = df if inplace else df.copy()
 
-    stats = {
+    stats: StandardizeStatistics = {
         "total": len(df),
         "changed": 0,
         "flag_distribution": {f.name: 0 for f in FlagType},
