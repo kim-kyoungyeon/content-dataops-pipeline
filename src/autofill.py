@@ -1,15 +1,15 @@
 """Auto-fill E column from AI-extracted H column."""
 
 import pandas as pd
-from typing import Tuple, Dict, Any
+from typing import Tuple, Dict, Any, Optional
 from .config import config
 from .flag_generator import sanitize
 
 
 def autofill_from_ai(
     df: pd.DataFrame,
-    min_e_len: int = None,
-    min_h_len: int = None
+    min_e_len: Optional[int] = None,
+    min_h_len: Optional[int] = None
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     """
     Auto-fill empty E column with AI-extracted H column data.
@@ -42,7 +42,7 @@ def autofill_from_ai(
 
     df = df.copy()
 
-    stats = {
+    stats: Dict[str, Any] = {
         "total_rows": len(df),
         "filled": 0,
         "skipped_e_sufficient": 0,
