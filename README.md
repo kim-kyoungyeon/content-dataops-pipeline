@@ -4,7 +4,7 @@
 
 | 모듈 | 데이터 | 하는 일 | 상태 |
 |---|---|---|---|
-| [QA Flag Pipeline](#qa-flag-pipeline) (`src/`, `main.py`) | 남이 만든 대량 데이터 (조례 11,000+ rows) | 신뢰도 점수 기반 플래그로 고위험 행을 골라 사람이 먼저 검수 | 동작 중, pytest 70개 |
+| [QA Flag Pipeline](#qa-flag-pipeline) (`src/`, `main.py`) | 남이 만든 대량 데이터 (조례 11,000+ rows) | 신뢰도 점수 기반 플래그로 고위험 행을 골라 사람이 먼저 검수 | 동작 중, pytest (CI에서 실행) |
 | [Grammar Graph](grammar_graph/README.md) (`grammar_graph/`) | 직접 만든 영어 학습 콘텐츠 | 문법 선수학습 그래프(YAML DAG)와 문항을 CI로 검증하고 로드맵 자동 생성 | 프로토타입 1 (그래프, 검증기, CI 완료 / 동사 체인 문항 51개 검수 완료) |
 
 **공통 원칙**
@@ -29,7 +29,7 @@ Automated QA validation pipeline for large-scale regulatory data processing.
 > 플래그로 고위험 데이터를 분리해 사람이 우선 검토하도록 설계했습니다.
 > (risk-based triage, human-in-the-loop)
 >
-> **Result**: 검수 인력이 8명에서 2차 검수 2명, 최종 1명으로 줄어드는 상황에서 약 2주 안에 전체 행을 처리했습니다(현장 업무 기준이며, 시간 단축률을 따로 측정한 값은 아닙니다). pytest 54개 테스트 통과.
+> **Result**: 검수 인력이 8명에서 2차 검수 2명, 최종 1명으로 줄어드는 상황에서 약 2주 안에 전체 행을 처리했습니다(현장 업무 기준이며, 시간 단축률을 따로 측정한 값은 아닙니다). pytest 테스트는 CI에서 실행합니다.
 
 ## diagram 
 
@@ -62,7 +62,7 @@ graph LR
 
     subgraph CICD["CI/CD"]
         GHA[GitHub Actions]
-        TST[pytest 54 tests]
+        TST["pytest (CI에서 실행)"]
     end
 
     RAW --> S1 --> S2 --> S3 --> S4 --> S5
